@@ -1,9 +1,5 @@
-import {
-  CheckoutError,
-  fetchAmount,
-  parseProductId,
-  toMinorUnits,
-} from '../server/src/price';
+import { fetchAmount, toMinorUnits } from '../server/src/price';
+import { HttpError, parseProductId } from '../server/src/product';
 
 const fetchMock = jest.spyOn(globalThis, 'fetch');
 
@@ -22,7 +18,7 @@ describe('toMinorUnits', () => {
 
 describe('parseProductId', () => {
   it.each([undefined, '172', 1.5, null, {}])('refuses %p', value => {
-    expect(() => parseProductId(value)).toThrow(CheckoutError);
+    expect(() => parseProductId(value)).toThrow(HttpError);
   });
 
   it('refuses a product that is not sold', () => {
