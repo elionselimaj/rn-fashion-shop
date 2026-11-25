@@ -52,3 +52,6 @@ example
 
 # tests
 coverage/
+
+# build output of local native modules
+modules/*/android/build/
