@@ -13,12 +13,11 @@ import styled, { useTheme } from 'styled-components/native';
 import { useProducts } from '@api/useProductsService';
 import { CATEGORY_LABELS } from '@constants/catalogue';
 import type { CategoryFilter } from '@constants/catalogue';
+import { Message, ProductRow } from '@containers/common';
 import type { Product } from '@typings/product';
 import { formatPrice } from '@utils/formatting';
 import { CategoryChips } from './CategoryChips';
-import { FeedCard } from './FeedCard';
 import { FeedHeader, useFeedHeaderHeight } from './FeedHeader';
-import { FeedMessage } from './FeedMessage';
 import { FeedSkeleton } from './FeedSkeleton';
 
 const AnimatedFlashList = Animated.createAnimatedComponent(FlashList<Product>);
@@ -26,7 +25,7 @@ const AnimatedFlashList = Animated.createAnimatedComponent(FlashList<Product>);
 const keyExtractor = ({ id }: Product) => String(id);
 
 const renderItem: ListRenderItem<Product> = ({ item }) => (
-  <FeedCard
+  <ProductRow
     id={item.id}
     title={item.title}
     category={CATEGORY_LABELS[item.category]}
@@ -83,14 +82,14 @@ export const Feed: FC = () => {
             isPending ? (
               <FeedSkeleton />
             ) : (
-              <FeedMessage
+              <Message
                 title={isError ? 'Something went wrong' : 'Nothing here yet'}
                 description={
                   isError
                     ? 'We could not load the collection. Check your connection.'
                     : 'New pieces are on their way.'
                 }
-                onRetry={refetch}
+                onAction={refetch}
               />
             )
           }

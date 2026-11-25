@@ -8,7 +8,7 @@ import { useIsWishlisted, useToggleWishlist } from '@state/wishlist';
 import { SwipeToWishlist } from './SwipeToWishlist';
 import { WishlistHeart } from './WishlistHeart';
 
-type FeedCardProps = {
+type ProductRowProps = {
   id: number;
   title: string;
   category: string;
@@ -16,8 +16,8 @@ type FeedCardProps = {
   image?: string;
 };
 
-/** A product of the feed: tap to open it, swipe left to save it. */
-export const FeedCard = memo<FeedCardProps>(
+/** A product in a list: tap to open it, swipe left to save it. */
+export const ProductRow = memo<ProductRowProps>(
   ({ id, title, category, price, image }) => {
     const isWishlisted = useIsWishlisted(id);
     const toggle = useToggleWishlist();
@@ -35,7 +35,11 @@ export const FeedCard = memo<FeedCardProps>(
           accessibilityLabel={`${title}, ${price}`}
           onPressIn={() => prefetch(id)}
           onPress={() =>
-            router.push({ pathname: '/product/[id]', params: { id } })
+            router.push(
+              { pathname: '/product/[id]', params: { id } },
+              // a quick double tap must not open the product twice
+              { dangerouslySingular: true },
+            )
           }
         >
           <ProductCard
@@ -55,4 +59,4 @@ export const FeedCard = memo<FeedCardProps>(
   },
 );
 
-FeedCard.displayName = 'FeedCard';
+ProductRow.displayName = 'ProductRow';

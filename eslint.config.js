@@ -11,6 +11,10 @@ module.exports = defineConfig([
     rules: { 'import/no-named-as-default': 'off' },
   },
   {
+    files: ['jest.setup.js'],
+    languageOptions: { globals: { jest: 'readonly' } },
+  },
+  {
     files: ['**/*.ts', '**/*.tsx'],
     rules: { '@typescript-eslint/no-explicit-any': 'error' },
   },

@@ -70,7 +70,7 @@
       "**/__tests__/**/*.test.ts?(x)"
     ],
     "setupFiles": [
-      "react-native-gesture-handler/jestSetup"
+      "./jest.setup.js"
     ]
   },
   "overrides": {

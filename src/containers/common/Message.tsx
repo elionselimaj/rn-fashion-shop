@@ -3,16 +3,18 @@ import styled from 'styled-components/native';
 import { Button } from '@design-system/Button';
 import { Text } from '@design-system/Text';
 
-type FeedMessageProps = {
+type MessageProps = {
   title: string;
   description: string;
-  onRetry: () => void;
+  actionLabel?: string;
+  onAction: () => void;
 };
 
-export const FeedMessage: FC<FeedMessageProps> = ({
+export const Message: FC<MessageProps> = ({
   title,
   description,
-  onRetry,
+  actionLabel = 'Try again',
+  onAction,
 }) => (
   <Container>
     <Text type="title" center>
@@ -21,7 +23,7 @@ export const FeedMessage: FC<FeedMessageProps> = ({
     <Text color="muted" center>
       {description}
     </Text>
-    <Button label="Try again" variant="secondary" onPress={onRetry} />
+    <Button label={actionLabel} variant="secondary" onPress={onAction} />
   </Container>
 );
 

@@ -9,6 +9,7 @@ import Animated, {
 import type { SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import styled, { useTheme } from 'styled-components/native';
+import { WishlistLink } from '@containers/common';
 import { Text } from '@design-system/Text';
 import { SUPPORTS_BLUR } from '@utils/blur';
 
@@ -66,6 +67,20 @@ export const FeedHeader: FC<FeedHeaderProps> = ({
     ],
   }));
 
+  // the title row gets lower as it collapses: this keeps the heart centred
+  const wishlistStyle = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateY: interpolate(
+          scrollY.get(),
+          [0, COLLAPSE_DISTANCE],
+          [0, COLLAPSE_DISTANCE / 2],
+          Extrapolation.CLAMP,
+        ),
+      },
+    ],
+  }));
+
   // Fading the blur itself would turn it off on iOS, so the tint above it
   // fades instead.
   const tintStyle = useAnimatedStyle(() => ({
@@ -98,6 +113,9 @@ export const FeedHeader: FC<FeedHeaderProps> = ({
         />
       )}
       <Tint style={[StyleSheet.absoluteFill, tintStyle]} />
+      <WishlistSlot style={wishlistStyle}>
+        <WishlistLink />
+      </WishlistSlot>
       <TitleRow style={titleStyle}>
         <Text type="display" accessibilityRole="header" numberOfLines={1}>
           Fashion Shop
@@ -126,6 +144,12 @@ const TitleRow = styled(Animated.View)`
   margin: 0 ${({ theme }) => theme.spacing.md}px
     ${({ theme }) => theme.spacing.xs}px;
   transform-origin: left bottom;
+`;
+
+const WishlistSlot = styled(Animated.View)`
+  position: absolute;
+  right: ${({ theme }) => theme.spacing.sm}px;
+  bottom: ${CHIPS_HEIGHT + (TITLE_EXPANDED - 48) / 2}px;
 `;
 
 const Chips = styled.View`
