@@ -9,6 +9,7 @@
       "@constants/*": ["./src/constants/*"],
       "@containers/*": ["./src/containers/*"],
       "@design-system/*": ["./src/design-system/*"],
+      "@modules/*": ["./modules/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@state/*": ["./src/state/*"],
       "@theme/*": ["./src/theme/*"],
