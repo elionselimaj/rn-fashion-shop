@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import styled, { useTheme } from 'styled-components/native';
 import { useProduct } from '@api/useProductsService';
 import { CATEGORY_LABELS } from '@constants/catalogue';
+import { BuyBar } from '@containers/checkout';
 import { Message, WishlistLink } from '@containers/common';
 import { IconButton } from '@design-system/IconButton';
 import { Text } from '@design-system/Text';
@@ -28,7 +29,7 @@ export const ProductDetail: FC = () => {
       <ScrollView
         // a zoomed photo takes every drag
         scrollEnabled={!isZoomed}
-        contentContainerStyle={{ paddingBottom: insets.bottom + spacing.lg }}
+        contentContainerStyle={{ paddingBottom: spacing.lg }}
       >
         {product && (
           <>
@@ -61,6 +62,7 @@ export const ProductDetail: FC = () => {
           </MessageSlot>
         )}
       </ScrollView>
+      {product && <BuyBar productId={product.id} />}
       <Bar style={{ top: insets.top + spacing.sm }} pointerEvents="box-none">
         <IconButton icon="back" label="Back" raised onPress={router.back} />
         <WishlistLink raised />

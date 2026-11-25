@@ -7,8 +7,8 @@ Data comes from the public [DummyJSON](https://dummyjson.com) API.
 | ------------------------- | ------------------------- |
 | _recording to be added_   | _recording to be added_   |
 
-**Status:** the feed, swipe card, product detail, wishlist, Android work and
-native haptics module are built. Checkout, Storybook and the AI stylist are not
+**Status:** the feed, swipe card, product detail, wishlist, checkout, Android
+work and native haptics module are built. Storybook and the AI stylist are not
 built yet.
 
 ## Run it
@@ -37,12 +37,13 @@ only; its worklet API is the one of v3.
 src/
   app/            routes only, each file re-exports a screen
   api/            Api class, query client, query hooks
-  containers/     screens by flow: feed, product, wishlist, common
+  containers/     screens by flow: feed, product, checkout, wishlist, common
   design-system/  Button, Chip, Badge, ProductCard, Skeleton, Text, ...
   hooks/          useHaptics
   state/          Zustand store and its selector hooks
   theme/          tokens, light and dark
 modules/rich-haptics/   local Expo module (Kotlin, Swift)
+server/                 Express, creates the PaymentIntent
 plugins/                config plugin for Android back
 ```
 
@@ -95,6 +96,44 @@ Not measured yet: a React DevTools Profiler run.
 up only. On Android 14 back closed the app instead of popping the screen.
 `plugins/withPredictiveBack.js` turns the flag on from API 36.
 
+## Checkout
+
+`/server` creates the PaymentIntent. The app sends a product id; the server
+checks it, reads the price from the product source and works out the cents. An
+amount sent by the app is ignored. The app holds no secret: it gets the client
+secret and the publishable key back.
+
+`useCheckout()` covers loading, success, cancelled and failed. 3D Secure happens
+inside the Payment Sheet, and `+native-intent.tsx` gives Stripe the link that
+returns from the bank.
+
+```bash
+cd server && npm install
+cp .env.example .env     # your Stripe test keys; live keys are refused
+npm run dev
+```
+
+Then copy `.env.example` to `.env` in the root. On an Android emulator run
+`adb reverse tcp:4242 tcp:4242`; on a real device set `EXPO_PUBLIC_SERVER_URL`
+to your computer's LAN address.
+
+| Test card             | Result                     |
+| --------------------- | -------------------------- |
+| `4242 4242 4242 4242` | Success                    |
+| `4000 0000 0000 3220` | Asks for 3D Secure         |
+| `4000 0000 0000 0002` | Declined                   |
+
+Any future date and any CVC work.
+
+**Apple Pay** needs an Apple Developer account, a Merchant ID matching
+`merchantIdentifier` in `app.json`, a payment certificate made from Stripe's
+signing request, the Apple Pay entitlement (the config plugin adds it) and a
+device with a card in Wallet. **Google Pay** runs in its test environment and
+needs a device with a Google account.
+
+In production a webhook on `payment_intent.succeeded` would fulfil the order;
+the app's result only decides what to show.
+
 ## Why a native module
 
 `expo-haptics` offers system effects, not `VibrationEffect` compositions. The
@@ -127,5 +166,4 @@ still shows the composition.
 
 ## Next
 
-Checkout, on-device Storybook and the AI stylist; then shared element
-transitions, a wallet membership card, checkout analytics and saved cards.
+On-device Storybook and the AI stylist; then shared element transitions, a wallet membership card, checkout analytics and saved cards.

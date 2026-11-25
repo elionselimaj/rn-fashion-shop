@@ -62,7 +62,15 @@
           }
         }
       ],
-      "./plugins/withPredictiveBack"
+      "./plugins/withPredictiveBack",
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.elionselimaj.rnfashionshop",
+          "enableGooglePay": true,
+          "disableSPM": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
