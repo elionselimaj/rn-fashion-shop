@@ -10,6 +10,7 @@
       "@containers/*": ["./src/containers/*"],
       "@design-system/*": ["./src/design-system/*"],
       "@hooks/*": ["./src/hooks/*"],
+      "@state/*": ["./src/state/*"],
       "@theme/*": ["./src/theme/*"],
       "@typings/*": ["./src/types/*"],
       "@utils/*": ["./src/utils/*"]
