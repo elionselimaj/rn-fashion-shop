@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { Platform } from 'react-native';
+import { playComposition } from '@modules/rich-haptics';
 
 // A haptic is a nicety: a device that cannot play one must not raise an error.
 const play = (effect: Promise<void>) => {
@@ -25,10 +26,16 @@ const haptics = {
       : play(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)),
 
   /** Something was saved. */
-  confirm: () =>
-    Platform.OS === 'android'
-      ? android(Haptics.AndroidHaptics.Confirm)
-      : play(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)),
+  confirm: () => {
+    if (Platform.OS !== 'android') {
+      play(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium));
+      return;
+    }
+    // the module refuses when the motor has no primitives
+    if (!playComposition('wishlistAdded')) {
+      android(Haptics.AndroidHaptics.Confirm);
+    }
+  },
 
   success: () =>
     Platform.OS === 'android'

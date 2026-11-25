@@ -14,6 +14,11 @@ jest.mock('expo-haptics', () => {
   };
 });
 
+const mockPlayComposition = jest.fn((_name: string) => false);
+jest.mock('../modules/rich-haptics', () => ({
+  playComposition: (name: string) => mockPlayComposition(name),
+}));
+
 const setPlatform = (os: 'ios' | 'android') =>
   jest.replaceProperty(Platform, 'OS', os);
 
@@ -38,10 +43,19 @@ describe('useHaptics', () => {
     expect(Haptics.notificationAsync).not.toHaveBeenCalled();
   });
 
+  it('prefers the native composition when the motor supports it', () => {
+    setPlatform('android');
+    mockPlayComposition.mockReturnValueOnce(true);
+    useHaptics().confirm();
+    expect(mockPlayComposition).toHaveBeenCalledWith('wishlistAdded');
+    expect(Haptics.performAndroidHapticsAsync).not.toHaveBeenCalled();
+  });
+
   it('never calls the Android effects on iOS', () => {
     setPlatform('ios');
     Object.values(useHaptics()).forEach(effect => effect());
     expect(Haptics.performAndroidHapticsAsync).not.toHaveBeenCalled();
+    expect(mockPlayComposition).not.toHaveBeenCalled();
     expect(Haptics.selectionAsync).toHaveBeenCalledTimes(1);
     expect(Haptics.impactAsync).toHaveBeenCalledTimes(2);
     expect(Haptics.notificationAsync).toHaveBeenCalledTimes(2);
