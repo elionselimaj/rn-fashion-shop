@@ -27,9 +27,20 @@ const findInLists = (queryClient: QueryClient, id: number) => {
 };
 
 export const useProducts = (filter: CategoryFilter) => {
+  const queryClient = useQueryClient();
+  const allKey = [PRODUCTS_KEY, 'all'];
   const { data, isPending, isError, isRefetching, refetch } = useQuery({
     queryKey: [PRODUCTS_KEY, filter],
     queryFn: ({ signal }) => Api.getProducts(filter, signal),
+    // a category opens at once from the full list, if that is loaded
+    initialData: () =>
+      filter === 'all'
+        ? undefined
+        : queryClient
+            .getQueryData<Product[]>(allKey)
+            ?.filter(({ category }) => category === filter),
+    initialDataUpdatedAt: () =>
+      queryClient.getQueryState(allKey)?.dataUpdatedAt,
   });
   return { products: data ?? [], isPending, isError, isRefetching, refetch };
 };

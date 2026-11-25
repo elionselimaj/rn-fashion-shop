@@ -1,37 +1,127 @@
-import type { FC } from 'react';
+import { FlashList } from '@shopify/flash-list';
+import type { FlashListRef, ListRenderItem } from '@shopify/flash-list';
+import { BlurTargetView } from 'expo-blur';
+import { useRef, useState } from 'react';
+import type { ComponentRef, FC } from 'react';
+import { RefreshControl, View } from 'react-native';
+import Animated, {
+  useAnimatedScrollHandler,
+  useSharedValue,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import styled, { useTheme } from 'styled-components/native';
 import { useProducts } from '@api/useProductsService';
-import { Text } from '@design-system/Text';
+import { CATEGORY_LABELS } from '@constants/catalogue';
+import type { CategoryFilter } from '@constants/catalogue';
+import { ProductCard } from '@design-system/ProductCard';
+import type { Product } from '@typings/product';
 import { formatPrice } from '@utils/formatting';
+import { CategoryChips } from './CategoryChips';
+import { FeedHeader, useFeedHeaderHeight } from './FeedHeader';
+import { FeedMessage } from './FeedMessage';
+import { FeedSkeleton } from './FeedSkeleton';
 
-// Stands in for the real feed, so theme, fonts, data and cache can be checked.
+const AnimatedFlashList = Animated.createAnimatedComponent(FlashList<Product>);
+
+const keyExtractor = ({ id }: Product) => String(id);
+
+const renderItem: ListRenderItem<Product> = ({ item }) => (
+  <ProductCard
+    title={item.title}
+    category={CATEGORY_LABELS[item.category]}
+    price={formatPrice(item.price)}
+    image={item.images[0]}
+  />
+);
+
+const Separator = styled.View`
+  height: ${({ theme }) => theme.spacing.lg}px;
+`;
+
 export const Feed: FC = () => {
   const insets = useSafeAreaInsets();
-  const theme = useTheme();
-  const { products, isPending, isError } = useProducts('all');
+  const headerHeight = useFeedHeaderHeight();
+  const { colors, spacing } = useTheme();
+  const [filter, setFilter] = useState<CategoryFilter>('all');
+  const [isPulled, setIsPulled] = useState(false);
+  const { products, isPending, isError, refetch } = useProducts(filter);
+  const listRef = useRef<FlashListRef<Product>>(null);
+  const blurTarget = useRef<ComponentRef<typeof View>>(null);
+  const scrollY = useSharedValue(0);
+
+  const onScroll = useAnimatedScrollHandler(event => {
+    scrollY.set(event.contentOffset.y);
+  });
+
+  const onFilterChange = (value: CategoryFilter) => {
+    setFilter(value);
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+  };
+
+  // only a pull shows the spinner, not a refetch in the background
+  const onRefresh = async () => {
+    setIsPulled(true);
+    await refetch();
+    setIsPulled(false);
+  };
 
   return (
-    <Scroll
-      contentContainerStyle={{
-        padding: theme.spacing.md,
-        paddingTop: insets.top + theme.spacing.md,
-        paddingBottom: insets.bottom + theme.spacing.md,
-        gap: theme.spacing.sm,
-      }}
-    >
-      <Text type="display">Fashion Shop</Text>
-      {isPending && <Text color="muted">Loading…</Text>}
-      {isError && <Text color="accent">Could not load the products.</Text>}
-      {products.map(({ id, title, price }) => (
-        <Text key={id}>
-          {title} · {formatPrice(price)}
-        </Text>
-      ))}
-    </Scroll>
+    <Screen>
+      <BlurTarget ref={blurTarget}>
+        <AnimatedFlashList
+          ref={listRef}
+          data={products}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          // the filter replaces the list: there is no position to keep
+          maintainVisibleContentPosition={{ disabled: true }}
+          ItemSeparatorComponent={Separator}
+          ListEmptyComponent={
+            isPending ? (
+              <FeedSkeleton />
+            ) : (
+              <FeedMessage
+                title={isError ? 'Something went wrong' : 'Nothing here yet'}
+                description={
+                  isError
+                    ? 'We could not load the collection. Check your connection.'
+                    : 'New pieces are on their way.'
+                }
+                onRetry={refetch}
+              />
+            )
+          }
+          refreshControl={
+            <RefreshControl
+              refreshing={isPulled}
+              onRefresh={onRefresh}
+              progressViewOffset={headerHeight}
+              tintColor={colors.text}
+              colors={[colors.onPrimary]}
+              progressBackgroundColor={colors.primary}
+            />
+          }
+          contentContainerStyle={{
+            paddingTop: headerHeight + spacing.sm,
+            paddingBottom: insets.bottom + spacing.lg,
+            paddingHorizontal: spacing.md,
+          }}
+        />
+      </BlurTarget>
+      <FeedHeader scrollY={scrollY} blurTarget={blurTarget}>
+        <CategoryChips value={filter} onChange={onFilterChange} />
+      </FeedHeader>
+    </Screen>
   );
 };
 
-const Scroll = styled.ScrollView`
+const Screen = styled.View`
   flex: 1;
+`;
+
+const BlurTarget = styled(BlurTargetView)`
+  flex: 1;
+  background-color: ${({ theme }) => theme.colors.background};
 `;
