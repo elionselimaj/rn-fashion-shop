@@ -14,6 +14,7 @@ const lightColors = {
   primary: '#141311',
   onPrimary: '#FAF8F4',
   accent: '#9A3B3B',
+  onAccent: '#FFFFFF',
   ripple: 'rgba(20, 19, 17, 0.12)',
 };
 
@@ -31,6 +32,7 @@ const darkColors: Colors = {
   primary: '#FAF8F4',
   onPrimary: '#141311',
   accent: '#E08A8A',
+  onAccent: '#141311',
   ripple: 'rgba(250, 248, 244, 0.16)',
 };
 
