@@ -17,12 +17,14 @@ export const Message: FC<MessageProps> = ({
   onAction,
 }) => (
   <Container>
-    <Text type="title" center>
-      {title}
-    </Text>
-    <Text color="muted" center>
-      {description}
-    </Text>
+    <FullWidth>
+      <Text type="title" center>
+        {title}
+      </Text>
+      <Text color="muted" center>
+        {description}
+      </Text>
+    </FullWidth>
     <Button label={actionLabel} variant="secondary" onPress={onAction} />
   </Container>
 );
@@ -30,5 +32,12 @@ export const Message: FC<MessageProps> = ({
 const Container = styled.View`
   align-items: center;
   padding: ${({ theme }) => theme.spacing.xl}px;
+  gap: ${({ theme }) => theme.spacing.md}px;
+`;
+
+// Android measures a custom font a little short when the text is only as wide
+// as itself, and drops the last word of a centred title.
+const FullWidth = styled.View`
+  align-self: stretch;
   gap: ${({ theme }) => theme.spacing.md}px;
 `;
