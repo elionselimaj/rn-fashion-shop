@@ -7,9 +7,9 @@ Data comes from the public [DummyJSON](https://dummyjson.com) API.
 | ------------------------- | ------------------------- |
 | _recording to be added_   | _recording to be added_   |
 
-**Status:** the feed, swipe card, product detail, wishlist, checkout, Android
-work and native haptics module are built. Storybook and the AI stylist are not
-built yet.
+**Status:** the feed, swipe card, product detail, wishlist, checkout, Storybook,
+Android work and native haptics module are built. The AI stylist is not built
+yet.
 
 ## Run it
 
@@ -134,6 +134,18 @@ needs a device with a Google account.
 In production a webhook on `payment_intent.succeeded` would fulfil the order;
 the app's result only decides what to show.
 
+## Storybook
+
+```bash
+npm run start:storybook -- --clear
+```
+
+Opens on-device Storybook instead of the app, in the same development build.
+Each story shows in light and dark. The flag swaps the entry point in
+`metro.config.js`, so a normal bundle has no Storybook code. It uses the lite
+UI; `react-native-svg`, which only the full UI needs, is kept out of the native
+build. Run `npm run storybook:generate` after changing the story globs.
+
 ## Why a native module
 
 `expo-haptics` offers system effects, not `VibrationEffect` compositions. The
@@ -166,4 +178,4 @@ still shows the composition.
 
 ## Next
 
-On-device Storybook and the AI stylist; then shared element transitions, a wallet membership card, checkout analytics and saved cards.
+The AI stylist; then shared element transitions, a wallet membership card, checkout analytics and saved cards.

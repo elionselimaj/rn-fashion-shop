@@ -5,3 +5,4 @@ android
 dist
 package-lock.json
 *.md
+.rnstorybook/storybook.requires.ts
