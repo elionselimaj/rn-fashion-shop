@@ -8,6 +8,7 @@ import { useProduct } from '@api/useProductsService';
 import { CATEGORY_LABELS } from '@constants/catalogue';
 import { BuyBar } from '@containers/checkout';
 import { Message, WishlistLink } from '@containers/common';
+import { Button } from '@design-system/Button';
 import { IconButton } from '@design-system/IconButton';
 import { Text } from '@design-system/Text';
 import { formatPrice } from '@utils/formatting';
@@ -48,6 +49,11 @@ export const ProductDetail: FC = () => {
               <Text type="title">{formatPrice(product.price)}</Text>
               <Text color="muted">{product.description}</Text>
               <WishlistButton id={product.id} />
+              <Button
+                label="Ask the stylist"
+                variant="ghost"
+                onPress={() => router.push(`/stylist/${product.id}`)}
+              />
             </Content>
           </>
         )}

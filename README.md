@@ -7,9 +7,8 @@ Data comes from the public [DummyJSON](https://dummyjson.com) API.
 | ------------------------- | ------------------------- |
 | _recording to be added_   | _recording to be added_   |
 
-**Status:** the feed, swipe card, product detail, wishlist, checkout, Storybook,
-Android work and native haptics module are built. The AI stylist is not built
-yet.
+**Status:** all features are built. Payments have not yet been run against a real
+Stripe account, nor the app on real devices.
 
 ## Run it
 
@@ -37,13 +36,13 @@ only; its worklet API is the one of v3.
 src/
   app/            routes only, each file re-exports a screen
   api/            Api class, query client, query hooks
-  containers/     screens by flow: feed, product, checkout, wishlist, common
+  containers/     screens by flow: feed, product, checkout, stylist, ...
   design-system/  Button, Chip, Badge, ProductCard, Skeleton, Text, ...
   hooks/          useHaptics
   state/          Zustand store and its selector hooks
   theme/          tokens, light and dark
 modules/rich-haptics/   local Expo module (Kotlin, Swift)
-server/                 Express, creates the PaymentIntent
+server/                 Express: payments and the stylist
 plugins/                config plugin for Android back
 ```
 
@@ -109,7 +108,7 @@ returns from the bank.
 
 ```bash
 cd server && npm install
-cp .env.example .env     # your Stripe test keys; live keys are refused
+cp .env.example .env     # Stripe test keys; live keys are refused
 npm run dev
 ```
 
@@ -133,6 +132,17 @@ needs a device with a Google account.
 
 In production a webhook on `payment_intent.succeeded` would fulfil the order;
 the app's result only decides what to show.
+
+## AI stylist
+
+`POST /stylist` takes a product id, reads the product itself and streams a short
+suggestion from the Claude API. The prompt is fixed on the server, so the app
+cannot send its own. Set `ANTHROPIC_API_KEY` in `server/.env`; without it the
+server streams a sample text, so the feature works with no keys at all.
+
+The app types the text out at an even pace and shows it whole when motion is
+reduced. Closing the sheet aborts the request and the model call with it. A real
+deployment would also need sign-in and rate limits on this route.
 
 ## Storybook
 
@@ -178,4 +188,4 @@ still shows the composition.
 
 ## Next
 
-The AI stylist; then shared element transitions, a wallet membership card, checkout analytics and saved cards.
+Shared element transitions, a wallet membership card, checkout analytics and saved cards.

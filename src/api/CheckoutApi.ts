@@ -1,7 +1,4 @@
-import { ApiError } from './Api';
-
-const SERVER_URL =
-  process.env.EXPO_PUBLIC_SERVER_URL ?? 'http://localhost:4242';
+import { postToServer } from './postToServer';
 
 export type PaymentIntentResponse = {
   clientSecret: string;
@@ -12,12 +9,6 @@ export type PaymentIntentResponse = {
 export const createPaymentIntent = async (
   productId: number,
 ): Promise<PaymentIntentResponse> => {
-  const path = '/payment-intent';
-  const response = await fetch(`${SERVER_URL}${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ productId }),
-  });
-  if (!response.ok) throw new ApiError(response.status, path);
+  const response = await postToServer('/payment-intent', { productId });
   return response.json();
 };

@@ -30,7 +30,17 @@ const RootLayout = () => {
               headerShown: false,
               contentStyle: { backgroundColor: theme.colors.background },
             }}
-          />
+          >
+            <Stack.Screen
+              name="stylist/[id]"
+              options={{
+                presentation: 'formSheet',
+                sheetAllowedDetents: [0.45, 0.9],
+                sheetGrabberVisible: true,
+                sheetCornerRadius: theme.radii.md,
+              }}
+            />
+          </Stack>
         </ThemeProvider>
       </PersistQueryClientProvider>
     </GestureHandlerRootView>
