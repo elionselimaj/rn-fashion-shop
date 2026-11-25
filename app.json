@@ -8,7 +8,9 @@
     "icon": "./assets/images/icon.png",
     "scheme": "rnfashionshop",
     "userInterfaceStyle": "automatic",
-    "ios": { "bundleIdentifier": "com.elionselimaj.rnfashionshop" },
+    "ios": {
+      "bundleIdentifier": "com.elionselimaj.rnfashionshop"
+    },
     "android": {
       "package": "com.elionselimaj.rnfashionshop",
       "adaptiveIcon": {
@@ -59,8 +61,12 @@
             ]
           }
         }
-      ]
+      ],
+      "./plugins/withPredictiveBack"
     ],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
   }
 }
