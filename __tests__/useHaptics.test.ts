@@ -2,13 +2,19 @@ import * as Haptics from 'expo-haptics';
 import { Platform } from 'react-native';
 import { useHaptics } from '../src/hooks/useHaptics';
 
-jest.mock('expo-haptics', () => ({
-  selectionAsync: jest.fn(() => Promise.resolve()),
-  performAndroidHapticsAsync: jest.fn(() => Promise.resolve()),
-  AndroidHaptics: { Segment_Tick: 'segment-tick' },
-}));
+jest.mock('expo-haptics', () => {
+  const actual = jest.requireActual('expo-haptics');
+  const resolved = () => jest.fn(() => Promise.resolve());
+  return {
+    ...actual,
+    selectionAsync: resolved(),
+    impactAsync: resolved(),
+    notificationAsync: resolved(),
+    performAndroidHapticsAsync: resolved(),
+  };
+});
 
-const setPlatform = (os: typeof Platform.OS) =>
+const setPlatform = (os: 'ios' | 'android') =>
   jest.replaceProperty(Platform, 'OS', os);
 
 afterEach(() => {
@@ -17,20 +23,28 @@ afterEach(() => {
 });
 
 describe('useHaptics', () => {
-  it('plays the selection feedback on iOS', () => {
-    setPlatform('ios');
-    useHaptics().select();
-    expect(Haptics.selectionAsync).toHaveBeenCalledTimes(1);
-    expect(Haptics.performAndroidHapticsAsync).not.toHaveBeenCalled();
+  it.each([
+    ['select', 'segment-tick'],
+    ['tick', 'clock-tick'],
+    ['confirm', 'confirm'],
+    ['success', 'confirm'],
+    ['error', 'reject'],
+  ] as const)('plays %s as %s on Android', (effect, type) => {
+    setPlatform('android');
+    useHaptics()[effect]();
+    expect(Haptics.performAndroidHapticsAsync).toHaveBeenCalledWith(type);
+    expect(Haptics.impactAsync).not.toHaveBeenCalled();
+    expect(Haptics.selectionAsync).not.toHaveBeenCalled();
+    expect(Haptics.notificationAsync).not.toHaveBeenCalled();
   });
 
-  it('plays the system tick on Android', () => {
-    setPlatform('android');
-    useHaptics().select();
-    expect(Haptics.performAndroidHapticsAsync).toHaveBeenCalledWith(
-      'segment-tick',
-    );
-    expect(Haptics.selectionAsync).not.toHaveBeenCalled();
+  it('never calls the Android effects on iOS', () => {
+    setPlatform('ios');
+    Object.values(useHaptics()).forEach(effect => effect());
+    expect(Haptics.performAndroidHapticsAsync).not.toHaveBeenCalled();
+    expect(Haptics.selectionAsync).toHaveBeenCalledTimes(1);
+    expect(Haptics.impactAsync).toHaveBeenCalledTimes(2);
+    expect(Haptics.notificationAsync).toHaveBeenCalledTimes(2);
   });
 
   it('swallows the rejection of a device without haptics', async () => {

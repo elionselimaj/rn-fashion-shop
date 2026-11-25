@@ -17,6 +17,30 @@ const haptics = {
     Platform.OS === 'android'
       ? android(Haptics.AndroidHaptics.Segment_Tick)
       : play(Haptics.selectionAsync()),
+
+  /** A drag crossed the point where letting go does something. */
+  tick: () =>
+    Platform.OS === 'android'
+      ? android(Haptics.AndroidHaptics.Clock_Tick)
+      : play(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)),
+
+  /** Something was saved. */
+  confirm: () =>
+    Platform.OS === 'android'
+      ? android(Haptics.AndroidHaptics.Confirm)
+      : play(Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)),
+
+  success: () =>
+    Platform.OS === 'android'
+      ? android(Haptics.AndroidHaptics.Confirm)
+      : play(
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
+        ),
+
+  error: () =>
+    Platform.OS === 'android'
+      ? android(Haptics.AndroidHaptics.Reject)
+      : play(Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)),
 };
 
 export const useHaptics = () => haptics;

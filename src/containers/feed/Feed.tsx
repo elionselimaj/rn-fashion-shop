@@ -13,10 +13,10 @@ import styled, { useTheme } from 'styled-components/native';
 import { useProducts } from '@api/useProductsService';
 import { CATEGORY_LABELS } from '@constants/catalogue';
 import type { CategoryFilter } from '@constants/catalogue';
-import { ProductCard } from '@design-system/ProductCard';
 import type { Product } from '@typings/product';
 import { formatPrice } from '@utils/formatting';
 import { CategoryChips } from './CategoryChips';
+import { FeedCard } from './FeedCard';
 import { FeedHeader, useFeedHeaderHeight } from './FeedHeader';
 import { FeedMessage } from './FeedMessage';
 import { FeedSkeleton } from './FeedSkeleton';
@@ -26,7 +26,8 @@ const AnimatedFlashList = Animated.createAnimatedComponent(FlashList<Product>);
 const keyExtractor = ({ id }: Product) => String(id);
 
 const renderItem: ListRenderItem<Product> = ({ item }) => (
-  <ProductCard
+  <FeedCard
+    id={item.id}
     title={item.title}
     category={CATEGORY_LABELS[item.category]}
     price={formatPrice(item.price)}

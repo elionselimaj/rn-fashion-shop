@@ -6,6 +6,8 @@ const lightColors = {
   surface: '#FFFFFF',
   // the photos are cut-outs of dark products: their panel stays light
   photo: '#F1EDE6',
+  onPhoto: '#141311',
+  wishlisted: '#9A3B3B',
   text: '#141311',
   muted: '#6B665E',
   line: '#E3DDD3',
@@ -21,6 +23,8 @@ const darkColors: Colors = {
   background: '#141311',
   surface: '#1E1C19',
   photo: '#E6E1D8',
+  onPhoto: '#141311',
+  wishlisted: '#9A3B3B',
   text: '#FAF8F4',
   muted: '#A8A197',
   line: '#35312B',

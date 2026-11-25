@@ -121,8 +121,9 @@ const Tint = styled(Animated.View)`
   background-color: ${({ theme }) => theme.colors.background};
 `;
 
+// margins, not padding: the padding would shrink with the scaled title
 const TitleRow = styled(Animated.View)`
-  padding: 0 ${({ theme }) => theme.spacing.md}px
+  margin: 0 ${({ theme }) => theme.spacing.md}px
     ${({ theme }) => theme.spacing.xs}px;
   transform-origin: left bottom;
 `;
