@@ -12,6 +12,7 @@ import { Button } from '@design-system/Button';
 import { IconButton } from '@design-system/IconButton';
 import { Text } from '@design-system/Text';
 import { formatPrice } from '@utils/formatting';
+import { useRetryOnFocus } from '@hooks/useRetryOnFocus';
 import { Gallery } from './Gallery';
 import { ProductSkeleton } from './ProductSkeleton';
 import { WishlistButton } from './WishlistButton';
@@ -20,7 +21,8 @@ export const ProductDetail: FC = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const { spacing } = useTheme();
-  const { product, isPending, refetch } = useProduct(Number(id));
+  const { product, isPending, isError, refetch } = useProduct(Number(id));
+  useRetryOnFocus(isError, refetch);
   const [isZoomed, setIsZoomed] = useState(false);
 
   return (

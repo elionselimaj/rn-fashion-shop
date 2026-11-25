@@ -13,6 +13,7 @@ import { Text } from '@design-system/Text';
 import { useWishlistIds } from '@state/wishlist';
 import type { Product } from '@typings/product';
 import { formatPrice } from '@utils/formatting';
+import { useRetryOnFocus } from '@hooks/useRetryOnFocus';
 
 const keyExtractor = ({ id }: Product) => String(id);
 
@@ -35,6 +36,7 @@ export const Wishlist: FC = () => {
   const { spacing } = useTheme();
   const ids = useWishlistIds();
   const { products, isPending, isError, refetch } = useProducts('all');
+  useRetryOnFocus(isError, refetch);
 
   // the store keeps ids only: prices and titles come from the server cache
   const saved = ids

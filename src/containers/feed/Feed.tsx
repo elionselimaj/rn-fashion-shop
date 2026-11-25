@@ -16,6 +16,7 @@ import type { CategoryFilter } from '@constants/catalogue';
 import { Message, ProductRow } from '@containers/common';
 import type { Product } from '@typings/product';
 import { formatPrice } from '@utils/formatting';
+import { useRetryOnFocus } from '@hooks/useRetryOnFocus';
 import { CategoryChips } from './CategoryChips';
 import { FeedHeader, useFeedHeaderHeight } from './FeedHeader';
 import { FeedSkeleton } from './FeedSkeleton';
@@ -45,6 +46,7 @@ export const Feed: FC = () => {
   const [filter, setFilter] = useState<CategoryFilter>('all');
   const [isPulled, setIsPulled] = useState(false);
   const { products, isPending, isError, refetch } = useProducts(filter);
+  useRetryOnFocus(isError, refetch);
   const listRef = useRef<FlashListRef<Product>>(null);
   const blurTarget = useRef<ComponentRef<typeof View>>(null);
   const scrollY = useSharedValue(0);
