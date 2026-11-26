@@ -137,10 +137,10 @@ the app's result only decides what to show.
 
 `POST /stylist` takes a product id, reads the product itself and streams a short
 suggestion from the Claude API. The prompt is fixed on the server, so the app
-cannot send its own. Without `ANTHROPIC_API_KEY` in `server/.env` the server
-streams a sample text at the same pace, so the feature works with no keys at
-all. The sample is what has been tested; the call to the Claude API compiles
-against the SDK's types but has not been run with a real key.
+cannot send its own. With `ANTHROPIC_API_KEY` in `server/.env` the suggestion
+comes from Claude, streamed word by word as it is written. Without a key the
+server streams a sample text at the same pace, so the feature works with no
+keys at all.
 
 The app types the text out at an even pace and shows it whole when motion is
 reduced. Closing the sheet aborts the request and the model call with it. A real
