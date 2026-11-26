@@ -20,6 +20,8 @@ type PressableFeedbackProps = Omit<
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const TIMING = { duration: 90 };
+// as long as native lists wait: a drag that starts sooner shows no press
+const PRESS_DELAY_MS = 100;
 const IS_IOS = Platform.OS === 'ios';
 
 /** Each platform's own answer to a touch: a ripple, or a slight shrink. */
@@ -40,6 +42,7 @@ export const PressableFeedback: FC<PressableFeedbackProps> = ({
   return (
     <AnimatedPressable
       accessibilityRole="button"
+      unstable_pressDelay={PRESS_DELAY_MS}
       {...rest}
       android_ripple={{ color: theme.colors.ripple, foreground: true }}
       onPressIn={() => {
