@@ -3,12 +3,18 @@
 A small, polished Expo app: a luxury product feed with a swipe-to-save wishlist.
 Data comes from the public [DummyJSON](https://dummyjson.com) API.
 
-| iOS                       | Android                   |
-| ------------------------- | ------------------------- |
-| _recording to be added_   | _recording to be added_   |
+**App tour** (Android emulator): feed, swipe to save, detail, stylist, zoom.
 
-**Status:** all features are built. Payments have not yet been run against a real
-Stripe account, nor the app on real devices.
+_video to be added_
+
+**Checkout** with a Stripe test card.
+
+_video to be added_
+
+**Status:** all features are built and tested on the Android emulator and the
+iOS simulator. Success, 3D Secure and declined payments ran through a Stripe
+sandbox, and the stylist streamed real suggestions from Claude. Not yet run on
+a real device.
 
 ## Run it
 
@@ -134,7 +140,7 @@ to your computer's LAN address.
 | `4000 0000 0000 3220` | Asks for 3D Secure         |
 | `4000 0000 0000 0002` | Declined                   |
 
-Any future date and any CVC work.
+Any future date and any CVC work. All three were run against a Stripe sandbox.
 
 **Apple Pay** needs an Apple Developer account, a Merchant ID matching
 `merchantIdentifier` in `app.json`, a payment certificate made from Stripe's
@@ -203,3 +209,8 @@ still shows the composition.
 ## Next
 
 Shared element transitions, a wallet membership card, checkout analytics and saved cards.
+
+## How this was built
+
+With Claude Code as a coding assistant. The scope, decisions and testing were
+mine, and every change was reviewed and run before it was committed.
