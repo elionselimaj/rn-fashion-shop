@@ -5,11 +5,11 @@ Data comes from the public [DummyJSON](https://dummyjson.com) API.
 
 **App tour** (Android emulator): feed, swipe to save, detail, stylist, zoom.
 
-_video to be added_
+https://github.com/user-attachments/assets/8976b1d0-8a91-49f5-b25d-8ef68e351268
 
 **Checkout** with a Stripe test card.
 
-_video to be added_
+https://github.com/user-attachments/assets/962f59b7-a381-4940-bf6c-619c76ebb848
 
 **Status:** all features are built and tested on the Android emulator and the
 iOS simulator. Success, 3D Secure and declined payments ran through a Stripe
