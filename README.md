@@ -77,7 +77,19 @@ saved product cannot show an old price.
   does not fix a selector that returns too much, a list that is not
   virtualized, or a row that receives a new object on every fetch.
 
-Not measured yet: a React DevTools Profiler run.
+### Measured
+
+Android emulator (arm64 image on a Mac, 60 Hz), development build, so a
+release build will be faster. The feed was wrapped in React's `<Profiler>`
+for the run, and the touches were scripted with `adb` so every run is the
+same. Frame times come from `dumpsys gfxinfo`. Three runs each:
+
+| What | React commits | UI frames |
+| --- | --- | --- |
+| Feed scroll: 8 flings down, 8 up | ~110 per run; median 1.0 ms, 95th percentile 6 ms, slowest 6.8 ms. None over the 16 ms frame budget | ~550 per run, 1.1% janky, 99th percentile 18-19 ms |
+| Swipe a card to the wishlist | 3 per swipe; the first after launch 18.8 ms, the rest under 7 ms | 0-3.5% janky |
+
+Not yet measured on a real phone.
 
 ## Android checklist
 
