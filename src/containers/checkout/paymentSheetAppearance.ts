@@ -2,18 +2,16 @@ import type { PaymentSheet } from '@stripe/stripe-react-native';
 import { Platform } from 'react-native';
 import type { Theme } from '@theme/theme';
 
-// Android wants the name of a font resource, iOS a PostScript name.
-const FONT = Platform.select({
-  android: 'jost_400regular',
-  default: 'Jost-Regular',
-});
+// Stripe on Android takes only [a-z0-9] resource names, and Expo names the
+// Jost file jost_400regular, so Android keeps the system font.
+const FONT = Platform.OS === 'ios' ? { family: 'Jost-Regular' } : undefined;
 
 /** The Payment Sheet in the look of the app. */
 export const paymentSheetAppearance = ({
   colors,
   radii,
 }: Theme): PaymentSheet.AppearanceParams => ({
-  font: { family: FONT },
+  font: FONT,
   colors: {
     primary: colors.primary,
     background: colors.background,
